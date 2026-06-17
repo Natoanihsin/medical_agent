@@ -1,0 +1,5 @@
+openai>=1.0.0
+gradio>=3.50.0
+numpy
+scikit-learn
+requests
