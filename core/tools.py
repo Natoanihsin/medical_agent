@@ -1,5 +1,5 @@
 ﻿"""Medical tools for the AI Agent."""
-from knowledge_base import KnowledgeBase, DEPARTMENT_MAP
+from rag.knowledge_base import KnowledgeBase, DEPARTMENT_MAP
 
 class Tool:
     def __init__(self, name, description, parameters, fn, examples=None):

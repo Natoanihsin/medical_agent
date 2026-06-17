@@ -1,26 +1,13 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Environment
-.env
-
-# Logs
+test_cases.jsonl
+tests/logs/
+logs/*.json
 logs/
-*.log
-
-# IDE
+__pycache__/
+.env
+*.pyc
 .idea/
 .vscode/
-
-# OS
 .DS_Store
 Thumbs.db
-
-# Project temp
 *.zip
 *.tar.gz
-
-# Model weights (too large for Git)
-trained_models/

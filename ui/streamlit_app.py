@@ -2,10 +2,10 @@
 import streamlit as st
 import sys, os, glob, json
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from knowledge_base import KnowledgeBase
-from llm_client import LLMClient
-from agent import MedicalAgent
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from rag.knowledge_base import KnowledgeBase
+from api.llm_client import LLMClient
+from core.agent import MedicalAgent
 
 st.set_page_config(page_title="Medical AI Agent", page_icon=":hospital:", layout="wide")
 

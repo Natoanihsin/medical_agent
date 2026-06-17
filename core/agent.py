@@ -1,12 +1,12 @@
 """Medical AI Agent with ReAct reasoning loop."""
 import json
 from typing import Dict, List, Optional, Tuple
-from knowledge_base import KnowledgeBase
-from tools import create_medical_tools
-from llm_client import LLMClient
-from planner import Planner
-from guardrails import InputGuard, OutputGuard
-from logger import AgentLogger
+from rag.knowledge_base import KnowledgeBase
+from core.tools import create_medical_tools
+from api.llm_client import LLMClient
+from core.planner import Planner
+from core.guardrails import InputGuard, OutputGuard
+from core.logger import AgentLogger
 
 SYSTEM_PROMPT = """You are a professional medical AI assistant (Medical Agent). Your role is to help users with medical-related questions.
 
@@ -159,7 +159,7 @@ class MedicalAgent:
         return final_answer, steps
     def _fallback_answer(self, user_input: str) -> str:
         """Simple keyword-based fallback when no LLM is configured."""
-        from knowledge_base import DEPARTMENT_MAP
+        from rag.knowledge_base import DEPARTMENT_MAP
         text = user_input.lower()
         # Department inquiry
         for symptom, dept in DEPARTMENT_MAP.items():

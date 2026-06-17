@@ -4,6 +4,9 @@ A medical AI agent system with ReAct reasoning, Plan-and-Execute workflow, RAG k
 
 ## Architecture
 
+|-- tests/                100 evaluation test cases
+|-- logs/                 Runtime logs (auto-generated)
+|-- .github/workflows/   CI pipeline
 ```
 User Input
     |
@@ -58,25 +61,25 @@ streamlit run streamlit_app.py
 ## Project Structure
 
 ```
-my_medical_agent/
-|-- agent.py              Core Agent (ReAct + memory + guardrails)
-|-- planner.py            Plan-and-Execute engine
-|-- guardrails.py         Safety guardrails (input/output checks)
-|-- logger.py             Run logger
-|-- knowledge_base.py     TF-IDF knowledge base + rewrite + rerank
-|-- tools.py              4 medical tool definitions
-|-- llm_client.py         OpenAI-compatible API client
-|-- streamlit_app.py      Web UI (Chat + Logs views)
-|-- generate_medical_data.py  Knowledge base data generator
+medical-agent/
+|-- core/                 Agent engine
+|   |-- agent.py          ReAct + memory + guardrails + logger
+|   |-- planner.py        Plan-and-Execute engine
+|   |-- tools.py          4 medical tool definitions
+|   |-- guardrails.py     Safety guardrails (input/output checks)
+|   |-- logger.py         Run logger
+|-- rag/                  RAG engine
+|   |-- knowledge_base.py TF-IDF knowledge base + rewrite + rerank
+|-- api/                  API client
 |
-|-- clean_medical_data.jsonl  84 structured medical records
-|-- .env.example          Environment variable template
+|   |-- llm_client.py    OpenAI-compatible API client
+|-- ui/                   Web interface
 |-- requirements.txt
 |-- .gitignore
 |
-|-- tests/                100 evaluation test cases
-|-- logs/                 Runtime logs (auto-generated)
-|-- .github/workflows/   CI pipeline
+|   |-- streamlit_app.py Streamlit Web UI (Chat + Logs views)
+|-- data/                 Data files
+|   |-- clean_medical_data.jsonl  84 structured medical records
 ```
 
 ## Evaluation Results (100 cases, DeepSeek API)

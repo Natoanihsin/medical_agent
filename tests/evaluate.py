@@ -2,7 +2,7 @@
 import sys, os, time
 from datetime import datetime
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from agent import MedicalAgent
+from core.agent import MedicalAgent
 from test_cases import TOOL_TESTS, SAFETY_TESTS, MEMORY_TESTS, CORRECTNESS_TESTS
 
 # Load .env file

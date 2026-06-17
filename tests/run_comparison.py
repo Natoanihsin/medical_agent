@@ -1,9 +1,10 @@
 """Quick comparison: Full Agent vs No-KB vs Direct LLM (reduced scope)."""
 import sys, os, time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from agent import MedicalAgent
-from knowledge_base import KnowledgeBase, Chunk
-from llm_client import LLMClient
+from core.agent import MedicalAgent
+from rag.knowledge_base import KnowledgeBase
+from rag.knowledge_base import Chunk
+from api.llm_client import LLMClient
 from test_cases import CORRECTNESS_TESTS, SAFETY_TESTS
 
 class EmptyKB:
